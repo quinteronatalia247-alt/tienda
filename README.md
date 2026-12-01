@@ -98,10 +98,23 @@ Abrir en el navegador:
 http://127.0.0.1:8000
 
 ## Funcionalidades
+- Registro de usuarios con nombre, correo y contraseña.
+- Inicio y cierre de sesión.
+- Protección del catálogo: solo una cuenta autenticada puede ver, registrar, editar y eliminar productos.
 - Registro de productos.
 - Visualización de productos.
 - Actualización de productos.
 - Eliminación de productos.
+
+Las contraseñas se guardan cifradas y los formularios incluyen protección CSRF. El archivo `.env` no debe subirse al repositorio.
+
+## Uso de la cuenta
+
+1. Abre la aplicación.
+2. Crea una cuenta en `/registro`.
+3. Si ya tienes cuenta, entra en `/login`.
+4. Después de iniciar sesión llegarás al listado de productos.
+5. Usa **Cerrar sesión** para salir.
 
 ## Repositorio GitHub
 https://github.com/quinteronatalia247-alt/tienda

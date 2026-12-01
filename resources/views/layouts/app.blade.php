@@ -81,13 +81,25 @@
 <body>
     <nav class="navbar navbar-store sticky-top">
         <div class="container py-2">
-            <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="{{ route('productos.index') }}">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="{{ auth()->check() ? route('productos.index') : route('login') }}">
                 <span class="brand-mark"><i class="bi bi-shop"></i></span>
                 Tienda
             </a>
-            <a class="btn btn-store rounded-pill px-3" href="{{ route('productos.create') }}">
-                <i class="bi bi-plus-lg me-1"></i> Nuevo producto
-            </a>
+            <div class="d-flex align-items-center gap-2">
+                @auth
+                    <span class="text-secondary small d-none d-md-inline">{{ auth()->user()->name }}</span>
+                    <a class="btn btn-store rounded-pill px-3" href="{{ route('productos.create') }}">
+                        <i class="bi bi-plus-lg me-1"></i> Nuevo producto
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}" class="m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-secondary rounded-pill px-3">Cerrar sesión</button>
+                    </form>
+                @else
+                    <a class="btn btn-outline-secondary rounded-pill px-3" href="{{ route('login') }}">Iniciar sesión</a>
+                    <a class="btn btn-store rounded-pill px-3" href="{{ route('register') }}">Registrarse</a>
+                @endauth
+            </div>
         </div>
     </nav>
 

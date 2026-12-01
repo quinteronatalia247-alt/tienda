@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Producto;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -13,6 +14,8 @@ class ProductoTest extends TestCase
 
     public function test_index_lists_products(): void
     {
+        $this->signIn();
+
         $producto = Producto::factory()->create([
             'nombre' => 'Café de origen',
             'precio' => 18.50,
@@ -30,6 +33,8 @@ class ProductoTest extends TestCase
 
     public function test_create_and_edit_forms_render(): void
     {
+        $this->signIn();
+
         $producto = Producto::factory()->create([
             'nombre' => 'Taza de cerámica',
         ]);
@@ -46,6 +51,8 @@ class ProductoTest extends TestCase
 
     public function test_store_persists_a_product_and_confirms(): void
     {
+        $this->signIn();
+
         $payload = [
             'nombre' => 'Vela de soya',
             'precio' => '15.25',
@@ -67,6 +74,8 @@ class ProductoTest extends TestCase
 
     public function test_store_accepts_a_price_written_with_a_comma(): void
     {
+        $this->signIn();
+
         $this->post(route('productos.store'), [
             'nombre' => 'Doritos',
             'precio' => '1,50',
@@ -86,6 +95,8 @@ class ProductoTest extends TestCase
 
     public function test_store_rejects_an_empty_payload(): void
     {
+        $this->signIn();
+
         $this->from(route('productos.create'))
             ->post(route('productos.store'), [])
             ->assertRedirect(route('productos.create'))
@@ -101,6 +112,8 @@ class ProductoTest extends TestCase
     #[DataProvider('invalidProductPayloads')]
     public function test_store_rejects_invalid_values(array $overrides, string $field, string $message): void
     {
+        $this->signIn();
+
         $payload = array_merge([
             'nombre' => 'Bolso de lona',
             'precio' => '34.90',
@@ -120,6 +133,8 @@ class ProductoTest extends TestCase
 
     public function test_update_changes_a_product_and_confirms(): void
     {
+        $this->signIn();
+
         $producto = Producto::factory()->create();
 
         $this->put(route('productos.update', $producto), [
@@ -142,6 +157,8 @@ class ProductoTest extends TestCase
 
     public function test_destroy_deletes_a_product_and_confirms(): void
     {
+        $this->signIn();
+
         $producto = Producto::factory()->create([
             'nombre' => 'Audífonos inalámbricos',
         ]);
@@ -153,6 +170,15 @@ class ProductoTest extends TestCase
         $this->assertDatabaseMissing('productos', [
             'id' => $producto->id,
         ]);
+    }
+
+    private function signIn(): User
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user);
+
+        return $user;
     }
 
     /**
